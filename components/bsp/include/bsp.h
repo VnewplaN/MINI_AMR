@@ -21,8 +21,15 @@
 // Shared standby pin (GPIO12 is a boot strapping pin).
 #define BSP_MOTOR_STBY   GPIO_NUM_12
 
-// Single-channel encoders.
+// Single-channel encoders: count one rising edge per pulse (unsigned).
 #define BSP_ENCODER_L    GPIO_NUM_18
 #define BSP_ENCODER_R    GPIO_NUM_19
+#define BSP_ENCODER_PULL_MODE GPIO_PULLUP_ONLY
+
+// Nominal values from the wiring reference. Verify on the actual robot.
+#define BSP_ENCODER_PULSES_PER_MOTOR_REV 20U
+#define BSP_ENCODER_GEAR_RATIO          (4123.0f / 88.0f)
+#define BSP_ENCODER_PULSES_PER_WHEEL_REV \
+    (BSP_ENCODER_PULSES_PER_MOTOR_REV * BSP_ENCODER_GEAR_RATIO)
 
 #endif
